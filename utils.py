@@ -1,36 +1,119 @@
-# file
+import pygame as py
 import json
-# modules
-import tkinter as tk
-import customtkinter as ctk
-import time
-import random as rn
+BLACK = (0,0,0)
+WHITE = (255,255,255)
+RED = (255,0,0)
+GREEN = (0,255,0)
+BLUE = (0,0,255)
 
-class Button(ctk.CTkButton):
-    def __init__(self, master, width = 140, height = 28, corner_radius = None, border_width = None, border_spacing = 2, bg_color = "transparent", fg_color = None, hover_color = None, border_color = None, text_color = None, text_color_disabled = None, background_corner_colors = None, round_width_to_even_numbers = True, round_height_to_even_numbers = True, text = "CTkButton", font = None, textvariable = None, image = None, state = "normal", hover = True, command = None, compound = "left", anchor = "center", **kwargs):
-        super().__init__(master, width, height, corner_radius, border_width, border_spacing, bg_color, fg_color, hover_color, border_color, text_color, text_color_disabled, background_corner_colors, round_width_to_even_numbers, round_height_to_even_numbers, text, font, textvariable, image, state, hover, command, compound, anchor, **kwargs)
-   
-    def size(self,lon,hei):
-        self.configure(width=lon,height=hei)
-    
-    # метод команд
-    def click(self,func):
-        self.bind("<Button-1>",func)
-        
-class Label(ctk.CTkLabel):
-    def __init__(self, master, width = 0, height = 28, corner_radius = None, bg_color = "transparent", fg_color = None, text_color = None, text_color_disabled = None, text = "CTkLabel", font = None, image = None, compound = "center", anchor = "center", wraplength = 0, **kwargs):
-        super().__init__(master, width, height, corner_radius, bg_color, fg_color, text_color, text_color_disabled, text, font, image, compound, anchor, wraplength, **kwargs)
-    
-class Frame(ctk.CTkFrame):
-    def __init__(self, master, width = 200, height = 200, corner_radius = None, border_width = None, bg_color = "transparent", fg_color = None, border_color = None, background_corner_colors = None, overwrite_preferred_drawing_method = None, **kwargs):
-        super().__init__(master, width, height, corner_radius, border_width, bg_color, fg_color, border_color, background_corner_colors, overwrite_preferred_drawing_method, **kwargs)
+IMG_background = py.image.load("asets/Image/other/background.png")
+IMG_conv1 = py.image.load("asets/Image/other/convert1.png")
+IMG_conv1 = py.transform.scale(IMG_conv1, (1100, 125))
+IMG_conv2 = py.image.load("asets/Image/other/convert2.png")
+IMG_conv2 = py.transform.scale(IMG_conv2, (1100, 125))
+IMG_conv3 = py.image.load("asets/Image/other/convert3.png")
+IMG_conv3 = py.transform.scale(IMG_conv3, (1100, 125))
+IMG_salezone = py.image.load("asets/Image/other/sale.png")
+IMG_salezone = py.transform.scale(IMG_salezone, (100, 100))
+IMG_droper_test = py.image.load("asets/Image/dropers/Droper.png")
+IMG_droper_test = py.transform.scale(IMG_droper_test, (200, 300))
 
-class ScrollFrame(ctk.CTkScrollableFrame):
-    def __init__(self, master, width = 200, height = 200, corner_radius = None, border_width = None, bg_color = "transparent", fg_color = None, border_color = None, scrollbar_fg_color = None, scrollbar_button_color = None, scrollbar_button_hover_color = None, label_fg_color = None, label_text_color = None, label_text = "", label_font = None, label_anchor = "center", orientation = "vertical"):
-        super().__init__(master, width, height, corner_radius, border_width, bg_color, fg_color, border_color, scrollbar_fg_color, scrollbar_button_color, scrollbar_button_hover_color, label_fg_color, label_text_color, label_text, label_font, label_anchor, orientation)
+def load(filename = "stats.json"):
+    with open (filename,"r",encoding="utf-8") as loader:
+        return json.load(loader)
+def save(name,filename):
+    with open(filename, "w", encoding="utf-8") as f:
+        json.dump(name, f, indent=2, ensure_ascii=False)
 
-    
-    
+def position():
+    pos = py.mouse.get_pos()
+    print(pos)
+    return(pos)
 
+# __________________________________________________________________
+
+# __________________________________________________________________
+class Text():
+    def __init__(self, text, cord, size=(100,50), color=(255,0,0), font_size=32, bg_color=None):
+        self.rect = py.Rect(cord, size)
+        self.font = py.font.Font(None, font_size)
+        self.text = text
+        self.color = color
+        self.bg_color = bg_color  # колір фону під текстом
+        self.update_text(self.text)
+
+    def update_text(self, new_text):
+        self.text = new_text
+        self.text_image = self.font.render(self.text, True, self.color)
+        self.text_rect = self.text_image.get_rect(center=self.rect.center)
+
+    def render(self, surface):
+        if self.bg_color is not None:
+            py.draw.rect(surface, self.bg_color, self.rect)
+        surface.blit(self.text_image, self.text_rect)
+# __________________________________________________________________
+class List(): 
+    def __init__(self, x, y, lon, hei, color, rad=0): 
+        # координати на екрані
+        self.cord = (x, y) 
+        # створюємо поверхню
+        self.image = py.Surface((lon, hei), py.SRCALPHA)
+        # малюємо прямокутник на цій поверхні
+        py.draw.rect(self.image, color, (0, 0, lon, hei), border_radius=rad) 
+        self.rect = self.image.get_rect(topleft=self.cord) 
+
+    def render(self, screen): 
+        screen.blit(self.image, self.cord)
+# _________________________________________________________________
+class Button():
+    def __init__(self, text, cord, wid, hei, color, rad=0, text_color=(0,0,0)):
+        self.rect = py.Rect(cord, (wid, hei))
+        self.rect_image = py.Surface((wid, hei), py.SRCALPHA)
+        self.rect_image_active = py.Surface((wid, hei), py.SRCALPHA)
+
+        # звичайна кнопка
+        py.draw.rect(self.rect_image, color, (0, 0, wid, hei), border_radius=rad)
+
+        # активна (світліша) кнопка
+        lighter = tuple(min(c+50, 255) for c in color)
+        py.draw.rect(self.rect_image_active, lighter, (0, 0, wid, hei), border_radius=rad)
+       
+        # текст
+        self.font = py.font.Font(None, 36)
+        self.text_image = self.font.render(text, True,text_color)
+        self.text_rect = self.text_image.get_rect(center=self.rect.center)
+
+        self.active = False
+        self.fn = None
+
+    def update(self, offset=(0, 0)):
+        # позиція миші на екрані
+        x, y = py.mouse.get_pos()
+
+        # враховуємо зсув поверхні
+        x -= offset[0]
+        y -= offset[1]
+
+        collision = self.rect.collidepoint(x, y)
+        if collision:
+            self.active = True
+            click = py.mouse.get_pressed()[0]
+            if click and self.fn:
+                self.fn()
+        else:
+            self.active = False
+
+    def render(self, surface):
+        if self.active:
+            surface.blit(self.rect_image_active, (self.rect.x, self.rect.y))
+        else:
+            surface.blit(self.rect_image, (self.rect.x, self.rect.y))
+        surface.blit(self.text_image, self.text_rect)
+
+    def onclick(self, fn):
+        self.fn = fn
     
-    
+# __________________________________________________________________
+class shop():
+   def __init__():
+      pass

@@ -28,10 +28,10 @@ for lable in range(len(shop_list)):
     shop_list[lable].place(x=80,y=50 +70*lable)
 # shop - catalog
 
-list = ut.ScrollFrame(shop,width=300,height=410)
-list.place(x=50,y=20)
-list_btn_c = ut.Button(list,text="✕ Закрити",width=100,height=30,fg_color="#D13131")
-list_btn_c.place(x=50, y=20)
+#list = ut.ScrollFrame(shop,width=300,height=410)
+# list.place(x=50,y=20)
+# list_btn_c = ut.Button(list,text="✕ Закрити",width=100,height=30,fg_color="#D13131")
+# list_btn_c.place(x=50, y=20)
 
 # дропери
 # droper_value = 1
