@@ -1,4 +1,5 @@
 import pygame as py
+
 import json
 BLACK = (0,0,0)
 WHITE = (255,255,255)
@@ -15,8 +16,7 @@ IMG_conv3 = py.image.load("asets/Image/other/convert3.png")
 IMG_conv3 = py.transform.scale(IMG_conv3, (1100, 125))
 IMG_salezone = py.image.load("asets/Image/other/sale.png")
 IMG_salezone = py.transform.scale(IMG_salezone, (100, 100))
-IMG_droper_test = py.image.load("asets/Image/dropers/Droper.png")
-IMG_droper_test = py.transform.scale(IMG_droper_test, (200, 300))
+
 
 def load(filename = "stats.json"):
     with open (filename,"r",encoding="utf-8") as loader:
@@ -30,8 +30,20 @@ def position():
     print(pos)
     return(pos)
 
+load("data.json")
 # __________________________________________________________________
-
+class Dropper():
+    def __init__(self,texture,cord,screen,size=(200,300)):
+        self.cord = cord
+        self.screen = screen
+        self.texture = py.image.load(texture)
+        self.texture = py.transform.scale(self.texture, size)
+    
+    def status_render(self,status):
+        if status == "False":
+            pass
+        elif status == "True":
+            self.screen.blit(self.texture,self.cord)
 # __________________________________________________________________
 class Text():
     def __init__(self, text, cord, size=(100,50), color=(255,0,0), font_size=32, bg_color=None):
@@ -114,6 +126,3 @@ class Button():
         self.fn = fn
     
 # __________________________________________________________________
-class shop():
-   def __init__():
-      pass
