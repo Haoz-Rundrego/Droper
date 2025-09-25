@@ -1,0 +1,48 @@
+[
+  {
+    "money": 4500,
+    "SECOND": 58,
+    "MINUTE": 7,
+    "HOUR": 0,
+    "colect1": 0,
+    "colect2": 1,
+    "colect3": 0,
+    "colect4": 0
+  },
+  {
+    "droper_first": 1,
+    "texture": "asets/Image/dropers/Droper.png",
+    "lvl": 1,
+    "status": "True",
+    "price": 1000,
+    "pay": 10,
+    "upgrade": 1500
+  },
+  {
+    "droper_second": 1,
+    "texture": "asets/Image/dropers/Droper2.png",
+    "lvl": 1,
+    "status": "False",
+    "price": 2500,
+    "pay": 25,
+    "upgrade": 5000
+  },
+  {
+    "droper_thirth": 1,
+    "texture": "None",
+    "lvl": 1,
+    "status": "False",
+    "price": 10000,
+    "pay": 100.0,
+    "upgrade": 30000
+  },
+  {
+    "droper_fourth": 1,
+    "texture": "None",
+    "lvl": 1,
+    "status": "False",
+    "price": 50000,
+    "pay": 1000.0,
+    "upgrade": 75000
+  }
+]
