@@ -1,12 +1,12 @@
 import pygame as py
-
 import json
 BLACK = (0,0,0)
 WHITE = (255,255,255)
 RED = (255,0,0)
 GREEN = (0,255,0)
 BLUE = (0,0,255)
-
+py.init()
+py.mixer.init()
 IMG_background = py.image.load("asets/Image/other/background.png")
 IMG_conv1 = py.image.load("asets/Image/other/convert1.png")
 IMG_conv1 = py.transform.scale(IMG_conv1, (1100, 125))
@@ -17,6 +17,14 @@ IMG_conv3 = py.transform.scale(IMG_conv3, (1100, 125))
 IMG_salezone = py.image.load("asets/Image/other/sale.png")
 IMG_salezone = py.transform.scale(IMG_salezone, (100, 100))
 
+Sound_shop = py.mixer.Sound("asets/Sound/buy.mp3")
+Sound_sell = py.mixer.Sound("asets/Sound/sale.mp3")
+Sound_ambiend1 = py.mixer.Sound("asets/Sound/Aria Math.mp3")
+# Sound_ambiend = py.mixer.Sound("sell.wav")
+
+def play(sound,vol=0.5):
+    sound.set_volume(vol)
+    sound.play()
 
 def load(filename = "stats.json"):
     with open (filename,"r",encoding="utf-8") as loader:
@@ -41,6 +49,9 @@ class Block():
             self.block = self.block_texture.get_rect()
             self.block.center = pos
 
+        def render(self,screen):
+            screen.blit(self.block_texture, self.block)
+
         def go(self,end_pos,speed,screen):          
             go_x = end_pos[0]
             go_y = end_pos[1]
@@ -61,6 +72,7 @@ class Dropper():
         self.texture = py.transform.scale(self.texture, size)
     
     def status_render(self,status):
+        self.status = status
         if status == "False":
             pass
         elif status == "True":
@@ -153,3 +165,59 @@ class Button():
         self.fn = fn
     
 # __________________________________________________________________
+JSON = load("data.json")
+def backup():
+    JSON[0]["money"] = 15000
+    JSON[0]["SECOND"] = 0
+    JSON[0]["MINUTE"] = 45
+    JSON[0]["HOUR"] = 0
+    JSON[0]["colect1"] = 0
+    JSON[0]["colect2"] = 0
+    JSON[0]["colect3"] = 0 
+    JSON[0]["colect4"] = 0
+    JSON[0]["colect1_title"] = "1 minute: +500"
+    JSON[0]["colect2_title"] = "5 minute: +2500"
+    JSON[0]["colect3_title"] = "10 minute: +10000"
+    JSON[0]["colect4_title"] = "30 minute: +50000"
+
+    JSON[1]["droper_first"]= 1
+    JSON[1]["texture"]= "asets/Image/dropers/Droper.png"
+    JSON[1]["block"] = "asets/Image/ore/EmeraldCrystal.png"
+    JSON[1]["lvl"]= 1
+    JSON[1]["status"]= "False"
+    JSON[1]["price"]= 1000
+    JSON[1]["pay"]= 10
+    JSON[1]["upgrade"]= 1500
+    JSON[1]["buy_title"]= "dropper #1: 1000"
+
+    JSON[2]["droper_second"]= 1
+    JSON[2]["texture"]= "asets/Image/dropers/Droper4.png"
+    JSON[2]["block"] = "asets/Image/ore/RubyCrystal.png"
+    JSON[2]["lvl"]= 1
+    JSON[2]["status"]= "False"
+    JSON[2]["price"]= 2500
+    JSON[2]["pay"]= 25
+    JSON[2]["upgrade"]= 5000
+    JSON[2]["buy_title"]= "dropper #2: 2500"
+
+    JSON[3]["droper_thirdth"]= 1
+    JSON[3]["texture"]= "asets/Image/dropers/Droper2.png"
+    JSON[3]["block"] = "asets/Image/ore/AmetistCrystal.png"
+    JSON[3]["lvl"]= 1
+    JSON[3]["status"]= "False"
+    JSON[3]["price"]= 10000
+    JSON[3]["pay"]= 100
+    JSON[3]["upgrade"]= 3000
+    JSON[3]["buy_title"]= "dropper #3: 10000"
+
+    JSON[4]["droper_fourth"]= 1
+    JSON[4]["texture"]= "asets/Image/dropers/Droper3.png"
+    JSON[4]["block"] = "asets/Image/ore/EnergyCrystal.png"
+    JSON[4]["lvl"]= 1
+    JSON[4]["status"]= "False"
+    JSON[4]["price"]= 50000
+    JSON[4]["pay"]= 1000
+    JSON[4]["upgrade"]= 75000
+    JSON[4]["buy_title"]= "dropper #4: 50000"
+    
+    save(JSON,"data.json")

@@ -1,47 +1,56 @@
 [
   {
-    "money": 15000,
-    "SECOND": 0,
-    "MINUTE": 45,
+    "money": 4635,
+    "SECOND": 58,
+    "MINUTE": 5,
     "HOUR": 0,
-    "colect1": 0,
-    "colect2": 0,
+    "colect1": 1,
+    "colect2": 1,
     "colect3": 0,
-    "colect4": 0
+    "colect4": 0,
+    "colect1_title": "Colect",
+    "colect2_title": "Colect",
+    "colect3_title": "10 minute: +10000",
+    "colect4_title": "30 minute: +50000",
+    "music": "Not play"
   },
   {
     "droper_first": 1,
     "texture": "asets/Image/dropers/Droper.png",
+    "block": "asets/Image/ore/EmeraldCrystal.png",
     "lvl": 1,
-    "status": "False",
+    "status": "True",
     "price": 1000,
     "pay": 10,
     "upgrade": 1500,
-    "buy_title": "dropper #1: 1000"
+    "buy_title": "has buy"
   },
   {
     "droper_second": 1,
     "texture": "asets/Image/dropers/Droper4.png",
+    "block": "asets/Image/ore/RubyCrystal.png",
     "lvl": 1,
-    "status": "False",
+    "status": "True",
     "price": 2500,
     "pay": 25,
     "upgrade": 5000,
-    "buy_title": "dropper #2: 2500"
+    "buy_title": "has buy"
   },
   {
     "droper_thirdth": 1,
     "texture": "asets/Image/dropers/Droper2.png",
+    "block": "asets/Image/ore/AmetistCrystal.png",
     "lvl": 1,
-    "status": "False",
+    "status": "True",
     "price": 10000,
     "pay": 100,
     "upgrade": 3000,
-    "buy_title": "dropper #3: 10000"
+    "buy_title": "has buy"
   },
   {
     "droper_fourth": 1,
     "texture": "asets/Image/dropers/Droper3.png",
+    "block": "asets/Image/ore/EnergyCrystal.png",
     "lvl": 1,
     "status": "False",
     "price": 50000,
